@@ -1,0 +1,29 @@
+{
+  "id": "rt-ner-0417",
+  "origin": { "name": "Guwahati Depot", "state": "Assam", "lat": 26.1445, "lng": 91.7362 },
+  "destination": { "name": "Tawang Relief Point", "state": "Arunachal Pradesh", "lat": 27.5860, "lng": 91.8594 },
+  "chosen": true,
+  "eta_min": 512,
+  "delay_min": 74,
+  "risk": 0.38,
+  "vehicle": {
+    "vehicle_id": "AS-01-EG-4417",
+    "driver_name": "Rakesh Basumatary",
+    "type": "Medium truck (9T)",
+    "cargo": "Essential goods — rice, medicines, tarpaulin",
+    "cargo_weight_kg": 7200
+  },
+  "segments": [
+    { "id": "s1", "name": "Guwahati \u2192 Tezpur (NH-15)", "distance_km": 181, "eta_min": 168, "risk": 0.11, "status": "clear",
+      "path": [[26.1445,91.7362],[26.3500,91.9500],[26.5200,92.4000],[26.6528,92.7926]] },
+    { "id": "s2", "name": "Tezpur \u2192 Bhalukpong (NH-15/NH-13)", "distance_km": 57, "eta_min": 62, "risk": 0.29, "status": "caution",
+      "path": [[26.6528,92.7926],[26.8300,92.7400],[27.0130,92.6400]] },
+    { "id": "s3", "name": "Bhalukpong \u2192 Bomdila (NH-13)", "distance_km": 100, "eta_min": 155, "risk": 0.66, "status": "high_risk",
+      "path": [[27.0130,92.6400],[27.2000,92.5200],[27.2648,92.4160]] },
+    { "id": "s4", "name": "Bomdila \u2192 Tawang (Sela Pass)", "distance_km": 137, "eta_min": 127, "risk": 0.44, "status": "caution",
+      "path": [[27.2648,92.4160],[27.5000,92.1000],[27.5860,91.8594]] }
+  ],
+  "alternatives": [
+    { "id": "rt-ner-0417-b", "chosen": false, "eta_min": 604, "delay_min": 0, "risk": 0.19, "label": "Longer bypass via Seppa" }
+  ]
+}

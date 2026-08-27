@@ -1,0 +1,10 @@
+{
+  "event_id": "evt-sample-0001",
+  "type": "landslide",
+  "lat": 27.2648,
+  "lng": 92.416,
+  "timestamp": "2026-08-25T04:15:00.000Z",
+  "photo": null,
+  "vehicle_id": "AS-01-EG-4417",
+  "state": "synced"
+}

@@ -1,0 +1,273 @@
+/* J.A.R.V.I.S. — assistant launcher and panel.
+   Uses the app's shared tokens throughout, so it inherits the dashboard theme
+   rather than restating it. */
+
+/* ---------- launcher ---------- */
+/* Sits above the tab bar rather than in it: the bar is already five items
+   wide, and the assistant needs to be reachable from every screen without
+   taking a slot from the ones a driver needs with a glove on. */
+.jarvis-fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(var(--tap) + 18px + var(--safe-b));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid var(--accent-dim);
+  border-radius: 25px;
+  background: var(--surface-2);
+  color: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .45);
+  transition: transform .06s ease, background 160ms ease, border-color 160ms ease;
+}
+.jarvis-fab:hover { background: #1a242f; border-color: #4a6076; color: #dcecf8; }
+.jarvis-fab:active { transform: scale(.97); }
+.jarvis-fab[data-live='true'] { border-color: var(--accent); color: #dcecf8; }
+
+/* A quiet ring, not a flash. It marks "the microphone is open" on a screen a
+   driver sees in peripheral vision for hours — anything brighter becomes
+   something to look at instead of the road. */
+.jarvis-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.jarvis-fab[data-live='true'] .jarvis-fab-dot { animation: jarvis-breathe 2.4s ease-in-out infinite; }
+@keyframes jarvis-breathe {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(109, 158, 197, .5); }
+  50% { opacity: .55; box-shadow: 0 0 0 6px rgba(109, 158, 197, 0); }
+}
+
+/* ---------- panel ---------- */
+.jarvis-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  padding: 0;
+  background: rgba(4, 8, 12, .68);
+  animation: jarvis-fade 160ms ease;
+}
+@keyframes jarvis-fade { from { opacity: 0 } to { opacity: 1 } }
+
+.jarvis-panel {
+  position: fixed;
+  z-index: 41;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  max-height: min(82vh, 640px);
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  animation: jarvis-rise 180ms ease;
+}
+@keyframes jarvis-rise { from { transform: translateY(14px); opacity: .6 } to { transform: none; opacity: 1 } }
+
+.jarvis-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.jarvis-head h2 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--text);
+}
+.jarvis-head p {
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+.jarvis-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--accent-dim);
+  border-radius: 8px;
+  background: #121d28;
+  color: var(--accent-soft);
+}
+.jarvis-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.jarvis-close:hover { border-color: #4a6076; color: #dcecf8; }
+
+.jarvis-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jarvis-turn { display: flex; flex-direction: column; gap: 5px; max-width: 88%; }
+.jarvis-turn[data-role='you'] { align-self: flex-end; align-items: flex-end; }
+
+.jarvis-bubble {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.jarvis-turn[data-role='you'] .jarvis-bubble {
+  border-color: #294357;
+  background: #152330;
+  color: #dcecf8;
+}
+
+/* Detail the assistant shows but does not read out — coordinates and
+   registrations are miserable to listen to and precise to look at. */
+.jarvis-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.jarvis-empty {
+  margin: auto;
+  padding: 18px 8px;
+  text-align: center;
+  color: #647585;
+}
+.jarvis-empty strong { display: block; margin-bottom: 8px; color: #909eac; font-size: 13px; }
+.jarvis-examples { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+.jarvis-example {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: #8997a6;
+  cursor: pointer;
+  font-size: 12px;
+}
+.jarvis-example:hover { border-color: #294357; background: #152330; color: #dcecf8; }
+
+.jarvis-interim {
+  padding: 0 14px 6px;
+  color: var(--label);
+  font-size: 13px;
+  font-style: italic;
+  min-height: 20px;
+}
+
+.jarvis-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px calc(12px + var(--safe-b));
+  border-top: 1px solid var(--line);
+}
+.jarvis-input-row { display: flex; gap: 8px; align-items: stretch; }
+.jarvis-input-row .input { flex: 1; }
+.jarvis-send { flex: none; width: var(--tap); padding: 0; }
+
+.jarvis-mic {
+  flex: none;
+  width: var(--tap);
+  padding: 0;
+}
+.jarvis-mic[data-awake='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.jarvis-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+@media (orientation: landscape) and (min-width: 760px) {
+  .jarvis-panel {
+    right: 14px;
+    left: auto;
+    bottom: 14px;
+    width: 460px;
+    max-height: min(80vh, 620px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .jarvis-fab { bottom: calc(52px + 18px + var(--safe-b)); }
+}
+
+/* ---------- the wave ---------- */
+/* Replaces the interim-transcript line while Jarvis is engaged, so the panel
+   does not grow and shrink as it wakes. */
+.jarvis-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 14px 6px;
+  min-height: 96px;
+}
+
+.jarvis-wave {
+  display: block;
+  width: 100%;
+}
+
+.jarvis-stage-caption {
+  min-height: 18px;
+  color: var(--label);
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+}
+.jarvis-stage[data-thinking='true'] .jarvis-stage-caption { font-style: normal; }
+
+/* The wave itself stops in SiriWave.jsx rather than here — dimming a canvas
+   that is still running at 60fps is not what this setting asks for. This just
+   settles the launcher. */
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-fab[data-live='true'] .jarvis-fab-dot { animation: none; }
+}

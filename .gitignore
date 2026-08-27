@@ -1,0 +1,41 @@
+# --- dependencies (1.4GB of the 1.4GB) ---------------------------------------
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- build output ------------------------------------------------------------
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# --- local config ------------------------------------------------------------
+# Each folder ships a .env.example; the real .env is per-developer and holds
+# whichever backend that person is pointing at.
+.env
+.env.local
+.env.*.local
+
+# --- caches ------------------------------------------------------------------
+.osmnx-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.eslintcache
+
+# --- editor / OS -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# --- data ---------------------------------------------------------------------
+# Trained model weights and OSM extracts are rebuilt by ml/, not carried in git.
+# The driver app's intent model IS committed: it is 53KB, ships in the bundle,
+# and is reproducible from model/train_intents.py.
+ml/venv/
+ml/data/*.parquet
+*.osm.pbf

@@ -1,0 +1,8 @@
+{
+  "id": "alt-sample-0001",
+  "event": "sos_accident",
+  "severity": "critical",
+  "recipients": ["mdoner-control-room", "nh-13-patrol", "district-admin-west-kameng"],
+  "lang": "en",
+  "status": "acknowledged"
+}

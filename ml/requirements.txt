@@ -1,0 +1,10 @@
+# Person 2 - AI/ML & Routing. Python 3.11+
+scikit-learn>=1.5
+xgboost==3.4.1            # PINNED: predictions differ between majors
+pandas>=2.2
+numpy>=1.26
+networkx>=3.3
+shap>=0.46
+joblib>=1.4
+jupyter>=1.1
+certifi>=2024.7          # CA bundle: framework Python on macOS lacks one
